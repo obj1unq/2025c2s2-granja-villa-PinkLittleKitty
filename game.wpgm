@@ -1,6 +1,7 @@
 import wollok.game.*
 import personaje.*
 import cultivos.*
+import bonus.*
 
 program farmville {
 	//  CONFIG	
@@ -11,8 +12,24 @@ program farmville {
 
 	//  VISUALES
  	game.addVisualCharacter(personaje)
- 	game.addVisual(new Maiz()) // Se agrega a modo de prueba
- 	
+
+	keyboard.m().onPressDo({personaje.tryPlant(new Maiz())})
+	keyboard.t().onPressDo({personaje.tryPlant(new Trigo())})
+	keyboard.o().onPressDo({personaje.tryPlant(new Tomaco())})
+
+	keyboard.r().onPressDo({personaje.tryWater()})
+
+	keyboard.c().onPressDo({personaje.tryHarvest()})
+
+	keyboard.v().onPressDo({personaje.trySell()})
+
+	keyboard.space().onPressDo({personaje.info()})
+
+	keyboard.a().onPressDo({personaje.tryPlace(new Sprinkler())})
+
+	game.addVisual(new Mercado(position = game.at(9,9)))
+	game.addVisual(new Mercado(position = game.at(0,9)))
+
  	//  COMIENZA
 	game.start()
 }
